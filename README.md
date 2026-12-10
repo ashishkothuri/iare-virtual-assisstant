@@ -1,52 +1,53 @@
 # IARE Student Information Desk
 
-A small browser-based information desk for students and visitors of the Institute of Aeronautical Engineering (IARE). It provides quick answers to common campus questions and points visitors to official college channels for details that may change.
+A responsive, browser-based information desk for students and visitors of the Institute of Aeronautical Engineering (IARE). It brings common topics into one page and points users to official college channels for information that may change.
 
 ## Features
-
-- Responsive layout for desktop and mobile screens.
-- Question-and-answer panel with shortcuts for common topics.
-- Keyword-based responses covering admissions, departments, placements, facilities, events, fees and contact information.
-- Campus photo gallery using images already in this repository.
-- Links to the official IARE website.
-- User messages are rendered as text, not injected as HTML.
-- Runs entirely in the browser; no server or API key is required.
+- Responsive desktop and mobile layout.
+- Keyword-based question-and-answer panel with suggested prompts.
+- Topics covering admissions, departments, placements, facilities, hostel, events, fees and contact information.
+- Campus gallery using images stored in this repository.
+- Official IARE website links.
+- Safe text rendering for user-entered messages.
+- No server, API key or third-party runtime dependency required.
 
 ## Run locally
-
 ```bash
 git clone https://github.com/ashishkothuri/iare-virtual-assisstant.git
 cd iare-virtual-assisstant
 python -m http.server 8000
 ```
-
-Open http://localhost:8000 in your browser. You can also open `index.html` directly.
+Open http://localhost:8000. Alternatively, open `index.html` directly in a modern browser.
 
 ## Project structure
-
 ```text
 iare-virtual-assisstant/
 ├── index.html
-├── campus1.jpg
-├── campus2.jpg
-├── campus3.jpg
-├── campus4.jpg
-├── campus5.jpg
-├── campus6.jpg
-├── campus7.jpg
-└── README.md
+├── campus1.jpg ... campus7.jpg
+├── tests/
+│   └── test_site.py
+├── docs/
+│   ├── PROJECT_REPORT.md
+│   └── USER_GUIDE.md
+└── .github/workflows/site-checks.yml
 ```
 
-## Updating the answers
+## Automated checks
+Run locally:
+```bash
+python -m unittest discover -s tests -v
+```
+GitHub Actions runs the smoke tests on pushes and pull requests to `main`. These checks validate key page elements, local gallery assets and safe text rendering; they do not replace manual browser testing.
 
-The local question-and-answer entries are in the `knowledge` array in `index.html`. Add a set of keywords and a response for each new topic. Check the information against a current official source before publishing it.
+## How the question panel works
+The response list is stored in the `knowledge` array in `index.html`. The page searches for matching keywords and displays a predefined response. Add or update a topic there, then test common and unmatched questions.
 
-## Important note
+## Documentation
+- [User guide](docs/USER_GUIDE.md)
+- [Project report](docs/PROJECT_REPORT.md)
 
-This is a student-built information interface, not an official college service. The built-in answers are general guidance. Fees, admission rules, placement figures, event schedules and contact details can change; confirm current information with the college administration or its official website: https://www.iare.ac.in/
+## Important scope note
+This is a student-built front-end prototype, not an official college service or a live AI chatbot. It uses local keyword matching and does not connect to a college database, live notices or an AI API. Fees, admission rules, placement figures, event schedules and contact details can change; verify them with the college administration or the [official IARE website](https://www.iare.ac.in/).
 
-## Technologies
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
+## Technology
+HTML5, CSS3 and vanilla JavaScript.
